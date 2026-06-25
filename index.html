@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تنبيه أمني - تم قفل النظام</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none; /* تمنع تحديد النصوص */
+        }
+        body {
+            background-color: #0b0c10;
+            color: #66fcf1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        .lock-container {
+            text-align: center;
+            padding: 30px;
+            border: 2px solid #1f2833;
+            background-color: #1f2833;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px rgba(102, 252, 241, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        h1 {
+            color: #ff4d4d;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+        p {
+            color: #c5a059;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #66fcf1;
+            background-color: #0b0c10;
+            color: #fff;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            outline: none;
+            margin-bottom: 15px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #45f3ff;
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background-color: #ff4d4d;
+            color: #fff;
+        }
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body onclick="enableFullScreen()">
+
+    <div class="lock-container">
+        <h1>⚠️ تم قفل الهاتف بنجاح!</h1>
+        <p>لا تحاول الخروج، لقد تم تشفير ملفاتك مؤقتاً. لفك القفل، يجب عليك إدخال الرقم السري الخاص بصديقك محمد.</p>
+        
+        <input type="password" id="codeInp" placeholder="أدخل رمز فك القفل هنا..." autocomplete="off">
+        <button onclick="checkCode()">إلغاء القفل الآمن</button>
+        
+        <div class="error-msg" id="errorTxt">الرمز خاطئ! اتصل بمحمد فوراً للحصول عليه.</div>
+    </div>
+
+    <script>
+        const correctCode = "777565658";
+
+        // إجبار المتصفح على وضع ملء الشاشة عند الضغط على أي مكان بالصفحة
+        function enableFullScreen() {
+            let doc = document.documentElement;
+            if (doc.requestFullscreen) {
+                doc.requestFullscreen();
+            } else if (doc.mozRequestFullScreen) { /* Firefox */
+                doc.mozRequestFullScreen();
+            } else if (doc.webkitRequestFullscreen) { /* Chrome, Safari & Opera */
+                doc.webkitRequestFullscreen();
+            } else if (doc.msRequestFullscreen) { /* IE/Edge */
+                doc.msRequestFullscreen();
+            }
+        }
+
+        // التحقق من الرقم السري
+        function checkCode() {
+            let userInp = document.getElementById("codeInp").value;
+            let errorTxt = document.getElementById("errorTxt");
+
+            if (userInp === correctCode) {
+                alert("ههههه تعيش وتأكل غيرها! تم فك القفل بنجاح 😉");
+                // الخروج من وضع ملء الشاشة
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                }
+                // تحويله لصفحة أخرى أو إغلاقها
+                window.location.href = "https://www.google.com"; 
+            } else {
+                errorTxt.style.display = "block";
+                document.getElementById("codeInp").value = ""; // تفريغ الحقل
+            }
+        }
+
+        // حيلة إضافية: منع زر الرجوع في المتصفح عبر التلاعب بالتاريخ (History)
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.pushState(null, null, location.href);
+            alert("محاولة فاشلة! لا يمكنك الرجوع، أدخل الرقم السري أولاً.");
+        };
+    </script>
+</body>
+</html>
